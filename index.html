@@ -182,6 +182,7 @@ input[type=number]{width:100%;min-height:44px;font:16px Inter,sans-serif;padding
 .robots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .robot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .robot svg{display:block;width:100%;height:auto;background:var(--pri)}
+.robot figure{margin:0;position:relative}.robot figure img{display:block;width:100%;aspect-ratio:320/150;object-fit:cover}.robot figure figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
 .robot .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .robot ul{margin:0;padding-inline-start:18px}
 .robot .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pri2)}
@@ -323,6 +324,7 @@ function calc(){
 }
 calc();
 
+const pic=(src,alt)=>`<figure><img src="${src}" alt="${alt}" loading="lazy"><figcaption>Imagem ilustrativa</figcaption></figure>`;
 const bot=(fill)=>`<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#0e5876"/><rect x="0" y="118" width="320" height="32" fill="#0a3f55"/>${fill}</svg>`;
 const robots=[
  {n:'WareBot',tag:'Galpão e pátio',d:'Rebocador autônomo de paletes para logística interna, com percurso misto entre áreas cobertas e externas.',
@@ -332,11 +334,11 @@ const robots=[
  {n:'GreenBot 4×2',tag:'Áreas planas',d:'Plataforma autônoma para áreas abertas e planas, como campos de golfe e grandes gramados.',
   li:['Empurra implementos leves, como coletor de bolas','Navegação por GPS de precisão (RTK)','Opera em rotas programadas e repetitivas','Ideal para terreno sem rampas fortes'],
   p:'Preço na proposta',
-  s:bot('<rect x="0" y="118" width="320" height="32" fill="#2f7a3a"/><rect x="120" y="70" width="90" height="40" rx="10" fill="#fff"/><rect x="132" y="78" width="30" height="22" rx="4" fill="#0b4a63"/><rect x="60" y="92" width="58" height="18" rx="3" fill="#ff7a1a"/><circle cx="140" cy="116" r="11" fill="#222"/><circle cx="192" cy="116" r="11" fill="#222"/><line x1="190" y1="70" x2="190" y2="52" stroke="#e8eef1" stroke-width="3"/><circle cx="190" cy="50" r="5" fill="#e8eef1"/>')},
+  s:pic('img/greenbot-4x2.jpg','GreenBot 4×2')},
  {n:'GreenBot 4×4',tag:'Terreno com rampas',d:'Versão com tração nas quatro rodas para terrenos irregulares e rampas acima de 6°.',
   li:['Empurra implementos e reboca carretas e tanques','Tração 4×4 com suspensão em cada roda','Navegação por GPS de precisão (RTK)','Para campos com rampas e áreas externas exigentes'],
   p:'Preço na proposta',
-  s:bot('<polygon points="0,150 0,128 320,104 320,150" fill="#2f7a3a"/><g transform="rotate(-4 170 100)"><rect x="110" y="66" width="110" height="40" rx="10" fill="#fff"/><rect x="124" y="74" width="30" height="22" rx="4" fill="#0b4a63"/><circle cx="128" cy="112" r="11" fill="#222"/><circle cx="158" cy="112" r="11" fill="#222"/><circle cx="178" cy="112" r="11" fill="#222"/><circle cx="208" cy="112" r="11" fill="#222"/><rect x="222" y="86" width="50" height="22" rx="3" fill="#ff7a1a"/></g>')}
+  s:pic('img/greenbot-4x4.jpg','GreenBot 4×4')}
 ];
 $('robots').innerHTML=robots.map(r=>`<article class="robot">${r.s}<div class="in"><span class="tag">${r.tag}</span><h3>${r.n}</h3><p style="margin:0">${r.d}</p><ul>${r.li.map(x=>`<li>${x}</li>`).join('')}</ul><p class="price">${r.p}</p></div></article>`).join('');
 
